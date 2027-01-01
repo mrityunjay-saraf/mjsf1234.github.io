@@ -1,103 +1,64 @@
 (function () {
-  const { experience, projects, skills, education } = window.RESUME;
+  const p = window.PROFILE;
 
-  function extLink(href, label) {
-    if (!href) return "";
-    const a = document.createElement("a");
-    a.className = "entry-action";
-    a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = label || "Link";
-    return a;
+  function localTime() {
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: p.timezone,
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      })
+        .format(new Date())
+        .toLowerCase();
+    } catch {
+      return "";
+    }
   }
 
-  function renderExperience() {
-    const list = document.getElementById("experience-list");
-    document.getElementById("exp-count").textContent = String(experience.length);
-    experience.forEach((item) => {
-      const li = document.createElement("li");
-      const body = document.createElement("div");
-      body.className = "entry-body";
-      const title = document.createElement("span");
-      title.className = "entry-title";
-      title.textContent = item.title;
-      const sub = document.createElement("span");
-      sub.className = "entry-sub";
-      sub.textContent = [item.sub, item.meta].filter(Boolean).join(" · ");
-      body.append(title, sub);
-      li.append(body);
-      if (item.href) li.append(extLink(item.href, item.linkLabel || "Link"));
-      list.appendChild(li);
+  const meta = document.getElementById("location-time");
+  meta.textContent = `${p.location} · ${localTime()}`;
+
+  const bio = document.getElementById("bio");
+  p.bio.forEach((line) => {
+    const el = document.createElement("p");
+    el.textContent = line;
+    bio.appendChild(el);
+  });
+
+  function appendPathRows(container, rows) {
+    rows.forEach((row) => {
+      const wrap = document.createElement("div");
+      wrap.className = "path-row";
+      const lab = document.createElement("div");
+      lab.className = "path-label";
+      lab.textContent = row.label;
+      const body = document.createElement("p");
+      body.className = "path-body";
+      body.innerHTML = row.html;
+      wrap.append(lab, body);
+      container.appendChild(wrap);
     });
   }
 
-  function renderProjects(filter) {
-    const q = (filter || "").trim().toLowerCase();
-    const list = document.getElementById("project-list");
-    list.replaceChildren();
-    const filtered = projects.filter((p) => {
-      if (!q) return true;
-      const hay = [p.title, p.sub, ...(p.topics || [])].join(" ").toLowerCase();
-      return hay.includes(q);
-    });
-    document.getElementById("proj-count").textContent = String(projects.length);
-    document.getElementById("proj-visible").textContent =
-      filtered.length === projects.length
-        ? `${projects.length} projects`
-        : `${filtered.length} of ${projects.length}`;
+  appendPathRows(document.getElementById("path-list"), p.path);
+  appendPathRows(document.getElementById("project-list"), p.projects);
 
-    filtered.forEach((p) => {
-      const li = document.createElement("li");
-      const body = document.createElement("div");
-      body.className = "entry-body";
-      const title = document.createElement("span");
-      title.className = "entry-title";
-      title.textContent = p.title;
-      const sub = document.createElement("span");
-      sub.className = "entry-sub";
-      sub.textContent = p.sub;
-      body.append(title, sub);
-      li.append(body);
-      li.append(extLink(p.demo || p.href, p.demo ? "Demo" : "Code"));
-      list.appendChild(li);
+  if (p.publications && p.publications.length) {
+    const section = document.getElementById("publications-section");
+    section.hidden = false;
+    const root = document.getElementById("publications");
+    p.publications.forEach((pub) => {
+      const block = document.createElement("article");
+      block.className = "pub-block";
+      block.innerHTML = `
+        <h3>${pub.title}</h3>
+        <p class="pub-meta">${pub.authors}</p>
+        <p class="pub-meta">${pub.venue}</p>
+        <p class="pub-desc">${pub.description}</p>
+        <p class="pub-links">${pub.links}</p>
+      `;
+      root.appendChild(block);
     });
   }
-
-  function renderSkills() {
-    document.getElementById("skill-count").textContent = String(skills.length);
-    const wrap = document.getElementById("skill-tags");
-    skills.forEach((name) => {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = name;
-      wrap.appendChild(span);
-    });
-  }
-
-  function renderEducation() {
-    const list = document.getElementById("education-list");
-    education.forEach((item) => {
-      const li = document.createElement("li");
-      const body = document.createElement("div");
-      body.className = "entry-body";
-      const title = document.createElement("span");
-      title.className = "entry-title";
-      title.textContent = item.title;
-      const sub = document.createElement("span");
-      sub.className = "entry-sub";
-      sub.textContent = [item.sub, item.meta].filter(Boolean).join(" · ");
-      body.append(title, sub);
-      li.append(body);
-      list.appendChild(li);
-    });
-  }
-
-  renderExperience();
-  renderProjects();
-  renderSkills();
-  renderEducation();
-
-  const search = document.getElementById("project-search");
-  search.addEventListener("input", () => renderProjects(search.value));
 })();

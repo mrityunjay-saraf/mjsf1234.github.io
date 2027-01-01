@@ -3,96 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Mrityunjay Saraf — distributed systems, messaging platforms, and backend engineering." />
+  <meta name="description" content="Mrityunjay Saraf — distributed systems and messaging infrastructure." />
   <title>Mrityunjay Saraf</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>M</text></svg>" />
+  <link rel="icon" href="images/profile.jpg" />
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/">Mrityunjay Saraf</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact" class="nav-accent">Contact</a>
-    </nav>
-  </header>
-
   <main class="page">
-    <section class="hero">
-      <h1>Resume</h1>
-      <p class="lede">
-        Backend and distributed-systems engineer building reliable messaging infrastructure.
-        This page is a living resume — experience, projects, and tools I work with.
-      </p>
+    <header class="profile-head">
+      <img
+        class="avatar"
+        src="images/profile.jpg"
+        width="112"
+        height="112"
+        alt="Mrityunjay Saraf"
+      />
+      <div class="profile-text">
+        <h1>Mrityunjay Saraf</h1>
+        <p class="meta" id="location-time"></p>
+      </div>
+    </header>
+
+    <section class="bio" id="bio"></section>
+
+    <section class="segment" aria-labelledby="path-heading">
+      <h2 id="path-heading" class="segment-label">Path</h2>
+      <div class="path-list" id="path-list"></div>
     </section>
 
-    <section class="block" id="experience">
-      <div class="block-head">
-        <h2>Work experience <span class="count" id="exp-count"></span></h2>
-        <a class="block-link" href="https://github.com/mrityunjay-saraf" target="_blank" rel="noopener">GitHub profile</a>
-      </div>
-      <p class="block-desc">Roles focused on streaming, storage, and platform reliability at scale.</p>
-      <ul class="entry-list" id="experience-list"></ul>
+    <section class="segment" id="publications-section" aria-labelledby="pub-heading" hidden>
+      <hr class="rule" />
+      <h2 id="pub-heading" class="segment-label">Publications</h2>
+      <div id="publications"></div>
     </section>
 
-    <section class="block" id="projects">
-      <div class="block-head">
-        <h2>Projects <span class="count" id="proj-count"></span></h2>
-        <a class="block-link" href="https://github.com/mjsf1234" target="_blank" rel="noopener">All repositories</a>
-      </div>
-      <p class="block-desc">Side projects and hackathons — search by title or stack.</p>
-      <div class="search-row">
-        <input type="search" id="project-search" placeholder="Search projects by title or topic…" autocomplete="off" />
-        <span class="search-meta" id="proj-visible"></span>
-      </div>
-      <ul class="entry-list" id="project-list"></ul>
+    <section class="segment" aria-labelledby="projects-heading">
+      <hr class="rule" />
+      <h2 id="projects-heading" class="segment-label">Projects</h2>
+      <div class="path-list" id="project-list"></div>
     </section>
 
-    <section class="block" id="skills">
-      <div class="block-head">
-        <h2>Skills <span class="count" id="skill-count"></span></h2>
-      </div>
-      <p class="block-desc">Languages, runtimes, and platforms I use regularly.</p>
-      <div class="tag-grid" id="skill-tags"></div>
-    </section>
-
-    <section class="block" id="education">
-      <div class="block-head">
-        <h2>Education</h2>
-      </div>
-      <ul class="entry-list" id="education-list"></ul>
-    </section>
-
-    <section class="block" id="contact">
-      <div class="block-head">
-        <h2>Contact</h2>
-      </div>
-      <ul class="entry-list contact-list">
-        <li>
-          <span class="entry-title">Email</span>
-          <a class="entry-action" href="mailto:mrityunjay.saraf@gmail.com">Send mail</a>
-        </li>
-        <li>
-          <span class="entry-title">GitHub</span>
-          <a class="entry-action" href="https://github.com/mrityunjay-saraf" target="_blank" rel="noopener">mrityunjay-saraf</a>
-        </li>
-        <li>
-          <span class="entry-title">Location</span>
-          <span class="entry-meta">Gandhinagar, India</span>
-        </li>
-      </ul>
-    </section>
+    <footer class="site-footer">
+      <a href="https://github.com/mrityunjay-saraf" target="_blank" rel="noopener">GitHub</a>
+      ·
+      <a href="mailto:mrityunjay.saraf@gmail.com">Email</a>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <p>Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.</p>
-  </footer>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
